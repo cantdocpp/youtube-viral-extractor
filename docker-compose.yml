@@ -9,11 +9,27 @@ services:
     ports:
       - "5678:5678"
     environment:
+      - NODES_EXCLUDE=[]
+      - CODE_ENABLE_STDOUT=false
+      - N8N_RESTRICT_FILE_ACCESS_TO=/workspace
+      - N8N_PROXY_HOPS=1
       - N8N_HOST=localhost
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - NODE_ENV=production
-      - WEBHOOK_URL=http://localhost:5678/
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678}
       - GENERIC_TIMEZONE=${TIMEZONE:-Asia/Singapore}
     volumes:
       - ./n8n_data:/home/node/.n8n
+      - ./workspace:/workspace
+
+  whisper:
+    build:
+      context: .
+      dockerfile: Dockerfile.whisper
+    container_name: faster_whisper_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./workspace:/workspace

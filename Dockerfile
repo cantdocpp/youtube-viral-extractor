@@ -19,6 +19,7 @@ USER node
 
 # Install yt-dlp using pipx as the node user
 RUN pipx install yt-dlp
+RUN pipx install auto-editor
 
 # Add the local bin directory to PATH so n8n's Execute Command node can find yt-dlp
 ENV PATH="/home/node/.local/bin:${PATH}"
